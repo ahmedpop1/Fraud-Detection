@@ -1,0 +1,13 @@
+# Dataset & generated database (keep out of the repo)
+fraud_oracle.csv
+*.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db

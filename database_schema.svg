@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="940" viewBox="0 0 1210 940" font-family="Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect x="0" y="0" width="1210" height="940" fill="#ffffff"/>
+<text x="40" y="26" font-size="20" font-weight="bold" fill="#1f1f1d">Insurance claims &amp; fraud — database schema</text>
+<rect x="40" y="40" width="250" height="164" rx="10" fill="#ffffff" stroke="#999" stroke-width="1"/>
+<path d="M40,52 q0,-12 12,-12 h226 q12,0 12,12 v22 h-250 z" fill="#0f6e56"/>
+<text x="52" y="62" font-size="14" font-weight="bold" fill="#ffffff">customers</text>
+<text x="52" y="91" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">claim_id</text>
+<rect x="254" y="76" width="26" height="16" rx="4" fill="#534ab7"/>
+<text x="267.0" y="88" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle">FK</text>
+<line x1="40" y1="100" x2="290" y2="100" stroke="#eee" stroke-width="1"/>
+<text x="52" y="117" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">sex</text>
+<line x1="40" y1="126" x2="290" y2="126" stroke="#eee" stroke-width="1"/>
+<text x="52" y="143" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">marital_status</text>
+<line x1="40" y1="152" x2="290" y2="152" stroke="#eee" stroke-width="1"/>
+<text x="52" y="169" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">age</text>
+<line x1="40" y1="178" x2="290" y2="178" stroke="#eee" stroke-width="1"/>
+<text x="52" y="195" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">age_of_policyholder</text>
+<rect x="40" y="234" width="250" height="320" rx="10" fill="#ffffff" stroke="#999" stroke-width="1"/>
+<path d="M40,246 q0,-12 12,-12 h226 q12,0 12,12 v22 h-250 z" fill="#993c1d"/>
+<text x="52" y="256" font-size="14" font-weight="bold" fill="#ffffff">policies</text>
+<text x="52" y="285" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">claim_id</text>
+<rect x="254" y="270" width="26" height="16" rx="4" fill="#534ab7"/>
+<text x="267.0" y="282" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle">FK</text>
+<line x1="40" y1="294" x2="290" y2="294" stroke="#eee" stroke-width="1"/>
+<text x="52" y="311" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">policy_type</text>
+<line x1="40" y1="320" x2="290" y2="320" stroke="#eee" stroke-width="1"/>
+<text x="52" y="337" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">base_policy</text>
+<line x1="40" y1="346" x2="290" y2="346" stroke="#eee" stroke-width="1"/>
+<text x="52" y="363" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">deductible</text>
+<line x1="40" y1="372" x2="290" y2="372" stroke="#eee" stroke-width="1"/>
+<text x="52" y="389" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">driver_rating</text>
+<line x1="40" y1="398" x2="290" y2="398" stroke="#eee" stroke-width="1"/>
+<text x="52" y="415" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">agent_type</text>
+<line x1="40" y1="424" x2="290" y2="424" stroke="#eee" stroke-width="1"/>
+<text x="52" y="441" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">rep_number</text>
+<line x1="40" y1="450" x2="290" y2="450" stroke="#eee" stroke-width="1"/>
+<text x="52" y="467" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">number_of_cars</text>
+<line x1="40" y1="476" x2="290" y2="476" stroke="#eee" stroke-width="1"/>
+<text x="52" y="493" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">address_change_claim</text>
+<line x1="40" y1="502" x2="290" y2="502" stroke="#eee" stroke-width="1"/>
+<text x="52" y="519" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">days_policy_accident</text>
+<line x1="40" y1="528" x2="290" y2="528" stroke="#eee" stroke-width="1"/>
+<text x="52" y="545" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">days_policy_claim</text>
+<rect x="40" y="596" width="250" height="268" rx="10" fill="#ffffff" stroke="#999" stroke-width="1"/>
+<path d="M40,608 q0,-12 12,-12 h226 q12,0 12,12 v22 h-250 z" fill="#854f0b"/>
+<text x="52" y="618" font-size="14" font-weight="bold" fill="#ffffff">incidents</text>
+<text x="52" y="647" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">claim_id</text>
+<rect x="254" y="632" width="26" height="16" rx="4" fill="#534ab7"/>
+<text x="267.0" y="644" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle">FK</text>
+<line x1="40" y1="656" x2="290" y2="656" stroke="#eee" stroke-width="1"/>
+<text x="52" y="673" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">accident_area</text>
+<line x1="40" y1="682" x2="290" y2="682" stroke="#eee" stroke-width="1"/>
+<text x="52" y="699" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">fault</text>
+<line x1="40" y1="708" x2="290" y2="708" stroke="#eee" stroke-width="1"/>
+<text x="52" y="725" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">month</text>
+<line x1="40" y1="734" x2="290" y2="734" stroke="#eee" stroke-width="1"/>
+<text x="52" y="751" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">week_of_month</text>
+<line x1="40" y1="760" x2="290" y2="760" stroke="#eee" stroke-width="1"/>
+<text x="52" y="777" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">day_of_week</text>
+<line x1="40" y1="786" x2="290" y2="786" stroke="#eee" stroke-width="1"/>
+<text x="52" y="803" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">year</text>
+<line x1="40" y1="812" x2="290" y2="812" stroke="#eee" stroke-width="1"/>
+<text x="52" y="829" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">police_report_filed</text>
+<line x1="40" y1="838" x2="290" y2="838" stroke="#eee" stroke-width="1"/>
+<text x="52" y="855" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">witness_present</text>
+<rect x="475" y="360" width="250" height="216" rx="10" fill="#ffffff" stroke="#999" stroke-width="1"/>
+<path d="M475,372 q0,-12 12,-12 h226 q12,0 12,12 v22 h-250 z" fill="#185fa5"/>
+<text x="487" y="382" font-size="14" font-weight="bold" fill="#ffffff">claims</text>
+<text x="487" y="411" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">claim_id</text>
+<rect x="689" y="396" width="26" height="16" rx="4" fill="#0f6e56"/>
+<text x="702.0" y="408" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle">PK</text>
+<line x1="475" y1="420" x2="725" y2="420" stroke="#eee" stroke-width="1"/>
+<text x="487" y="437" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">fraud_found</text>
+<line x1="475" y1="446" x2="725" y2="446" stroke="#eee" stroke-width="1"/>
+<text x="487" y="463" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">month_claimed</text>
+<line x1="475" y1="472" x2="725" y2="472" stroke="#eee" stroke-width="1"/>
+<text x="487" y="489" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">day_of_week_claimed</text>
+<line x1="475" y1="498" x2="725" y2="498" stroke="#eee" stroke-width="1"/>
+<text x="487" y="515" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">week_of_month_claimed</text>
+<line x1="475" y1="524" x2="725" y2="524" stroke="#eee" stroke-width="1"/>
+<text x="487" y="541" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">past_number_of_claims</text>
+<line x1="475" y1="550" x2="725" y2="550" stroke="#eee" stroke-width="1"/>
+<text x="487" y="567" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">number_of_suppliments</text>
+<rect x="910" y="120" width="250" height="164" rx="10" fill="#ffffff" stroke="#999" stroke-width="1"/>
+<path d="M910,132 q0,-12 12,-12 h226 q12,0 12,12 v22 h-250 z" fill="#534ab7"/>
+<text x="922" y="142" font-size="14" font-weight="bold" fill="#ffffff">vehicles</text>
+<text x="922" y="171" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">claim_id</text>
+<rect x="1124" y="156" width="26" height="16" rx="4" fill="#534ab7"/>
+<text x="1137.0" y="168" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle">FK</text>
+<line x1="910" y1="180" x2="1160" y2="180" stroke="#eee" stroke-width="1"/>
+<text x="922" y="197" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">make_id</text>
+<rect x="1124" y="182" width="26" height="16" rx="4" fill="#534ab7"/>
+<text x="1137.0" y="194" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle">FK</text>
+<line x1="910" y1="206" x2="1160" y2="206" stroke="#eee" stroke-width="1"/>
+<text x="922" y="223" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">vehicle_category</text>
+<line x1="910" y1="232" x2="1160" y2="232" stroke="#eee" stroke-width="1"/>
+<text x="922" y="249" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">vehicle_price</text>
+<line x1="910" y1="258" x2="1160" y2="258" stroke="#eee" stroke-width="1"/>
+<text x="922" y="275" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">age_of_vehicle</text>
+<rect x="910" y="420" width="250" height="86" rx="10" fill="#ffffff" stroke="#999" stroke-width="1"/>
+<path d="M910,432 q0,-12 12,-12 h226 q12,0 12,12 v22 h-250 z" fill="#444444"/>
+<text x="922" y="442" font-size="14" font-weight="bold" fill="#ffffff">makes</text>
+<text x="922" y="471" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">make_id</text>
+<rect x="1124" y="456" width="26" height="16" rx="4" fill="#0f6e56"/>
+<text x="1137.0" y="468" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle">PK</text>
+<line x1="910" y1="480" x2="1160" y2="480" stroke="#eee" stroke-width="1"/>
+<text x="922" y="497" font-size="13" font-family="Courier New, monospace" fill="#1f1f1d">make_name</text>
+<path d="M475,400 H440 V122.0 H290" fill="none" stroke="#777" stroke-width="1.4"/>
+<line x1="469" y1="392" x2="469" y2="408" stroke="#555" stroke-width="1.6"/>
+<line x1="462" y1="392" x2="462" y2="408" stroke="#555" stroke-width="1.6"/>
+<line x1="296" y1="114.0" x2="296" y2="130.0" stroke="#555" stroke-width="1.6"/>
+<line x1="303" y1="114.0" x2="303" y2="130.0" stroke="#555" stroke-width="1.6"/>
+<path d="M475,470 H410 V394.0 H290" fill="none" stroke="#777" stroke-width="1.4"/>
+<line x1="469" y1="462" x2="469" y2="478" stroke="#555" stroke-width="1.6"/>
+<line x1="462" y1="462" x2="462" y2="478" stroke="#555" stroke-width="1.6"/>
+<line x1="296" y1="386.0" x2="296" y2="402.0" stroke="#555" stroke-width="1.6"/>
+<line x1="303" y1="386.0" x2="303" y2="402.0" stroke="#555" stroke-width="1.6"/>
+<path d="M475,540 H380 V730.0 H290" fill="none" stroke="#777" stroke-width="1.4"/>
+<line x1="469" y1="532" x2="469" y2="548" stroke="#555" stroke-width="1.6"/>
+<line x1="462" y1="532" x2="462" y2="548" stroke="#555" stroke-width="1.6"/>
+<line x1="296" y1="722.0" x2="296" y2="738.0" stroke="#555" stroke-width="1.6"/>
+<line x1="303" y1="722.0" x2="303" y2="738.0" stroke="#555" stroke-width="1.6"/>
+<path d="M725,500 H840 V202.0 H910" fill="none" stroke="#777" stroke-width="1.4"/>
+<line x1="731" y1="492" x2="731" y2="508" stroke="#555" stroke-width="1.6"/>
+<line x1="738" y1="492" x2="738" y2="508" stroke="#555" stroke-width="1.6"/>
+<line x1="904" y1="194.0" x2="904" y2="210.0" stroke="#555" stroke-width="1.6"/>
+<line x1="897" y1="194.0" x2="897" y2="210.0" stroke="#555" stroke-width="1.6"/>
+<path d="M1035.0,284 V420" fill="none" stroke="#777" stroke-width="1.4"/>
+<line x1="1027.0" y1="414" x2="1043.0" y2="414" stroke="#555" stroke-width="1.6"/>
+<line x1="1027.0" y1="407" x2="1043.0" y2="407" stroke="#555" stroke-width="1.6"/>
+<line x1="1035.0" y1="306" x2="1023.0" y2="284" stroke="#555" stroke-width="1.6"/>
+<line x1="1035.0" y1="306" x2="1035.0" y2="284" stroke="#555" stroke-width="1.6"/>
+<line x1="1035.0" y1="306" x2="1047.0" y2="284" stroke="#555" stroke-width="1.6"/>
+<circle cx="1035.0" cy="314" r="5" fill="#fff" stroke="#555" stroke-width="1.6"/>
+<rect x="600" y="896" width="26" height="16" rx="4" fill="#0f6e56"/><text x="613" y="908" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle">PK</text>
+<text x="634" y="909" font-size="13" fill="#555">primary key</text>
+<rect x="730" y="896" width="26" height="16" rx="4" fill="#534ab7"/><text x="743" y="908" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle">FK</text>
+<text x="764" y="909" font-size="13" fill="#555">foreign key</text>
+<text x="870" y="909" font-size="13" fill="#555">|| = exactly one&#160;&#160;&#160;&#9676;&lt; = zero or many</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowNDJmZGQ4NS00ZDBjLTQxNWQtYmU0NS1mODcyN2ZmZTNjYzMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBhA/SSc6pwsiDSpniGm1PEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiYzg3MDJmOC05YTI3LTRkODYtODE3MC02Njk3ZjFkYmVlZGNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoojq+Pac5M4d2Ys5fLrFFyQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgglQePUUBX+dMgwkpHOmsz0BinjSLnuBI3PueUGBDfZPekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaC73CHmBfY5iC5/1kr6U5MsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDrmvN7l23PRR/HZCXkCt6lQYxCqhiu8z+9Khcba9ZJtZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTFIZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjA0MmZkZDg1LTRkMGMtNDE1ZC1iZTQ1LWY4NzI3ZmZlM2NjMy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmI1YWY1YzAzLTkyMTUtNDBjNy1iYzM0LTIxOGE0NTk3OWZmNnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCVB49RQFf50yDCSkc6azPQGKeNIue4Ejc+55QYEN9k96JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg4MEiHxHGlvHIzGNvaMt5p19SfClPD0i6551MNvLLtNaiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg74xLQF1ZgokoHm2qo8+Piz6L37bEP7j+D71XBuwoDsR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJauQCLkPJsQv5i+uNX1+AGnXnuq2oFVOVNp1dBUwVRifQ1YJz0W2Wo+53UY5TLt2oyU1DLbVkPGWgmZ5dUnWgM=</c2pa:manifest></metadata></svg>
