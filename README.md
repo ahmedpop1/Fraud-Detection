@@ -3,13 +3,17 @@
 Motor-insurance claims analytics and fraud-risk dashboard.
 University of Warsaw — Python & SQL individual project (Ahmed Hassan, 500496).
 
+## Repository
+
+https://github.com/ahmedpop1/Fraud-Detection
+
 ## Dataset
 
 Vehicle Insurance Claim Fraud Detection (Kaggle):
 https://www.kaggle.com/datasets/shivamb/vehicle-claim-fraud-detection
 
-Download `fraud_oracle.csv` from the link above and place it in the project root.
-The dataset is **not** included in this archive (code only).
+Download `fraud_oracle.csv` from the link above and place it in the `scripts/` folder
+(next to `database.py`). The dataset is **not** included in this archive (code only).
 
 ## How to run
 

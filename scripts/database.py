@@ -137,9 +137,16 @@ def build_database(df, db_path=DB_PATH):
     conn.commit()
     conn.close()
     return db_path
-
+def ensure_database(db_path=DB_PATH):
+    """Build the database on first run if it doesn't exist.
+    Raises FileNotFoundError if the dataset CSV is missing."""
+    if db_path.exists():
+        return
+    if not CSV_PATH.exists():
+        raise FileNotFoundError(CSV_PATH)
+    build_database(pd.read_csv(CSV_PATH), db_path)
 
 if __name__ == "__main__":
     raw = pd.read_csv(CSV_PATH)
     build_database(raw)
-    print(f"app.db created with {len(raw)} claims at: {DB_PATH}")
+    print(f"app  created with {len(raw)} claims at: {DB_PATH}")
