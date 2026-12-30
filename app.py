@@ -1,11 +1,12 @@
 import streamlit as st
 from scripts.database import ensure_database, CSV_PATH, DB_PATH
 from scripts import texts
-from scripts.analysis import fraud_rate_by_make, get_overview_stats
+from scripts.analysis import age_by_fraud, counts_by, fraud_rate_by_make, fraud_rate_by_month, fraud_vs_genuine, get_accident_areas, get_filtered_years, get_overview_stats, get_vehicle_category
 from scripts.analysis import get_overview_stats, fraud_rate_by
-from scripts.plots import bar_fraud_rate, barh_fraud_rate
+from scripts.plots import age_histogram, bar_fraud_rate, barh_fraud_rate, fraud_vs_genuine_bar, line_fraud_rate, stacked_counts
 from streamlit_option_menu import option_menu
-
+from scripts.analysis import fraud_rate_pivot
+from scripts.plots import heatmap_fraud_rate
 st.set_page_config(page_title=texts.PAGE_TITLE, layout="wide")
 
 # Build the database on first run; show a friendly error if the dataset is missing
@@ -46,8 +47,16 @@ with st.sidebar:
 
         },
     )
-
-kpis = get_overview_stats()
+    st.markdown("### Filters")
+    f_year = st.selectbox("Year", ["All"]+get_filtered_years())
+    f_area = st.selectbox("Accident area", ["All"] + get_accident_areas())
+    f_vehicle = st.selectbox("Vehicle category", ["All"] + get_vehicle_category())
+filters = {
+    "year": f_year,
+    "accident_area": f_area,
+    "vehicle_category": f_vehicle,
+}
+kpis = get_overview_stats(filters)
 if page == "Overview":
     col1, col2, col3, col4 = st.columns(4)
     col1.metric(texts.KPI_TOTAL, f"{kpis['total']:,}")
@@ -56,29 +65,40 @@ if page == "Overview":
     col4.metric(texts.KPI_MAKES, kpis["n_makes"])
     st.caption(texts.OVERVIEW_CAPTION)
 elif page == "Fraud drivers":
-    rate = kpis["fraud_rate"]          # the 6% baseline, reused for all
-
+    rate = kpis["fraud_rate"]          # the 6% baseline, reused for all    
     c1, c2 = st.columns(2)
     with c1:
-        st.pyplot(bar_fraud_rate(fraud_rate_by("fault"), texts.CHART_FAULT, baseline=rate),
+        st.pyplot(bar_fraud_rate(fraud_rate_by("fault",filters), texts.CHART_FAULT, baseline=rate),
                   use_container_width=True)
-        st.pyplot(bar_fraud_rate(fraud_rate_by("base_policy"), texts.CHART_BASE_POLICY, baseline=rate),
+        st.pyplot(bar_fraud_rate(fraud_rate_by("base_policy",filters), texts.CHART_BASE_POLICY, baseline=rate),
                   use_container_width=True)
-        st.pyplot(barh_fraud_rate(fraud_rate_by_make(min_claims=100), texts.CHART_MAKE, baseline=rate),
+        st.pyplot(bar_fraud_rate(fraud_rate_by("age_of_policyholder",filters), texts.CHART_AGE_BAND, baseline=rate),
+                  use_container_width=True)
+        st.pyplot(barh_fraud_rate(fraud_rate_by_make(min_claims=100,filters=filters), texts.CHART_MAKE, baseline=rate),
               use_container_width=True)
-        st.pyplot(bar_fraud_rate(fraud_rate_by("age_of_policyholder"), texts.CHART_AGE_BAND, baseline=rate),
-                  use_container_width=True)
     with c2:
-        st.pyplot(bar_fraud_rate(fraud_rate_by("vehicle_category"), texts.CHART_VEHICLE, baseline=rate),
+        st.pyplot(bar_fraud_rate(fraud_rate_by("vehicle_category",filters), texts.CHART_VEHICLE, baseline=rate),
                   use_container_width=True)
-        st.pyplot(bar_fraud_rate(fraud_rate_by("accident_area"), texts.CHART_AREA, baseline=rate),
+        # st.pyplot(bar_fraud_rate(fraud_rate_by("accident_area"), texts.CHART_AREA, baseline=rate),
+        #           use_container_width=True)
+        st.pyplot(stacked_counts(counts_by("base_policy",filters), texts.CHART_COUNTS),
                   use_container_width=True)
-        st.pyplot(bar_fraud_rate(fraud_rate_by("past_number_of_claims"), texts.CHART_PAST_CLAIMS, baseline=rate),
+        st.pyplot(heatmap_fraud_rate(fraud_rate_pivot("fault", "vehicle_category",filters), texts.CHART_HEATMAP),
+                  use_container_width=True)
+        st.pyplot(bar_fraud_rate(fraud_rate_by("past_number_of_claims",filters), texts.CHART_PAST_CLAIMS, baseline=rate),
                   use_container_width=True)
 
 elif page == "Distributions":
-    st.info(texts.PLACEHOLDER_DIST)
+    c1, c2 = st.columns(2)
+    with c1:
+        st.pyplot(age_histogram(age_by_fraud(filters), texts.CHART_AGE_HIST),
+                  use_container_width=True)
+    with c2:
+        st.pyplot(fraud_vs_genuine_bar(fraud_vs_genuine(filters), texts.CHART_FRAUD_GENUINE),
+                use_container_width=True)
 
 elif page == "Trends":
-    st.info(texts.PLACEHOLDER_TRENDS)
-    st.info(texts.PLACEHOLDER_TRENDS)
+    left, _ = st.columns([2, 1])        # keep the line a sensible width
+    with left:
+        st.pyplot(line_fraud_rate(fraud_rate_by_month(filters), texts.CHART_MONTH, baseline=kpis["fraud_rate"]),
+                  use_container_width=True)

@@ -68,3 +68,72 @@ def barh_fraud_rate(data, title, baseline=None):
     sns.despine(ax=ax)
     fig.tight_layout()
     return fig
+def heatmap_fraud_rate(pivot, title):
+    """Heatmap of fraud rate (%) across two category dimensions."""
+    fig, ax = plt.subplots(figsize=(6, 3.5))
+    sns.heatmap(pivot, annot=True, fmt=".1f", cmap="Blues",
+                linewidths=0.5, linecolor="white",
+                cbar_kws={"label": "Fraud rate (%)"}, ax=ax)
+    ax.set_title(title)
+    ax.set_xlabel("")
+    ax.set_ylabel("")
+    fig.tight_layout()
+    return fig
+def stacked_counts(data, title):
+    """Stacked bar of genuine vs fraud counts per category."""
+    fig, ax = plt.subplots(figsize=(6, 3.6))
+    cats = data["category"].astype(str)
+    ax.bar(cats, data["genuine"], label="Genuine", color=GENUINE)
+    ax.bar(cats, data["fraud"], bottom=data["genuine"], label="Fraud", color=FRAUD)
+    ax.set_title(title)
+    ax.set_ylabel("Number of claims")
+    ax.legend()
+    sns.despine(ax=ax)
+    fig.tight_layout()
+    return fig
+def age_histogram(data, title):
+    """Stacked histogram of age, split by fraud vs genuine."""
+    fig, ax = plt.subplots(figsize=(6, 3.6))
+    genuine = data.loc[data["fraud"] == 0, "age"]
+    fraud = data.loc[data["fraud"] == 1, "age"]
+    ax.hist([genuine, fraud], bins=20, stacked=True,
+            color=[GENUINE, FRAUD], label=["Genuine", "Fraud"])
+    ax.set_title(title)
+    ax.set_xlabel("Policyholder age")
+    ax.set_ylabel("Number of claims")
+    ax.legend()
+    sns.despine(ax=ax)
+    fig.tight_layout()
+    return fig
+def fraud_vs_genuine_bar(data, title):
+    """Bar chart of overall genuine vs fraud claim counts."""
+    fig, ax = plt.subplots(figsize=(6, 3.6))
+    counts = [int(data["genuine"][0]), int(data["fraud"][0])]
+    bars = ax.bar(["Genuine", "Fraud"], counts, color=[GENUINE, FRAUD])
+
+    for b, v in zip(bars, counts):
+        ax.text(b.get_x() + b.get_width() / 2, v, f"{v:,}",
+                ha="center", va="bottom", fontsize=9, color=TEXT)
+
+    ax.set_title(title)
+    ax.set_ylabel("Number of claims")
+    ax.margins(y=0.15)
+    sns.despine(ax=ax)
+    fig.tight_layout()
+    return fig
+def line_fraud_rate(data, title, baseline=None):
+    """Line chart of fraud rate (%) over an ordered category (e.g. month)."""
+    fig, ax = plt.subplots(figsize=(6, 3.6))
+    ax.plot(data["month"].astype(str), data["fraud_rate"], marker="o", color=ACCENT)
+
+    if baseline is not None:
+        ax.axhline(baseline, color=BASELINE, linestyle="--", linewidth=1)
+        ax.text(ax.get_xlim()[1], baseline, f" avg {baseline:.1f}%",
+                va="center", ha="left", fontsize=8, color=BASELINE)
+
+    ax.set_title(title)
+    ax.set_ylabel("Fraud rate (%)")
+    ax.set_xlabel("")
+    sns.despine(ax=ax)
+    fig.tight_layout()
+    return fig
