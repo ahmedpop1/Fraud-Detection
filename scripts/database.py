@@ -1,10 +1,12 @@
 import sqlite3
 from pathlib import Path
 import pandas as pd
-
+import urllib.request
+from scripts.data_cleaning import clean_data
 # Anchor paths to the project root (this file lives in scripts/)
 BASE_DIR = Path(__file__).resolve().parent.parent
 CSV_PATH = Path(__file__).resolve().parent / "fraud_oracle.csv"
+DATASET_URL = "https://github.com/ahmedpop1/Fraud-Detection/releases/download/data-v1/fraud_oracle.csv"
 DB_PATH = BASE_DIR / "app.db"
 
 # Map the raw CSV column names to our snake_case names
@@ -93,7 +95,17 @@ CREATE TABLE incidents (
     FOREIGN KEY (claim_id) REFERENCES claims (claim_id)
 );
 """
-
+def ensure_dataset(csv_path=CSV_PATH):
+    """Download the dataset CSV from the GitHub release if it's missing."""
+    if csv_path.exists():
+        return
+    csv_path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        urllib.request.urlretrieve(DATASET_URL, csv_path)
+    except Exception:
+        # download failed (delete any half-downloaded (broken) file)
+        if csv_path.exists():
+            csv_path.unlink()
 
 def build_database(df, db_path=DB_PATH):
     """Build app.db from a DataFrame and return the db path."""
@@ -142,11 +154,17 @@ def ensure_database(db_path=DB_PATH):
     Raises FileNotFoundError if the dataset CSV is missing."""
     if db_path.exists():
         return
+    ensure_dataset()
     if not CSV_PATH.exists():
         raise FileNotFoundError(CSV_PATH)
-    build_database(pd.read_csv(CSV_PATH), db_path)
-
+    raw_df = pd.read_csv(CSV_PATH)
+    clean_df = clean_data(raw_df)
+    build_database(clean_df, db_path)
+def run_query(sql, params=None, db_path=DB_PATH):
+    """Run a SQL query against the database and return the result as a DataFrame."""
+    with sqlite3.connect(db_path) as conn:
+        return pd.read_sql_query(sql, conn, params=params)
 if __name__ == "__main__":
+    ensure_database()
     raw = pd.read_csv(CSV_PATH)
-    build_database(raw)
     print(f"app  created with {len(raw)} claims at: {DB_PATH}")
