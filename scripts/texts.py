@@ -24,7 +24,7 @@ def db_ready(db_name):
     return f"Database ready: {db_name}"
 
 # Tabs
-TAB_LABELS = ["Overview", "Fraud drivers", "Distributions", "Trends"]
+TAB_LABELS = ["Overview", "Fraud drivers", "Distributions", "Trends","Risk Check"]
 
 # Overview KPIs
 KPI_TOTAL = "Total claims"
@@ -56,3 +56,7 @@ CHART_COUNTS = "Claims by base policy (fraud vs genuine)"
 CHART_AGE_HIST = "Age distribution (fraud vs genuine)"
 CHART_FRAUD_GENUINE = "Overall fraud vs genuine"
 CHART_MONTH = "Fraud rate by month"
+# Risk Check page
+RISK_TITLE = "Assess a single claim"
+RISK_CAPTION = "Pick the claim details below and get an estimated fraud-risk level."
+RISK_BUTTON = "Assess risk"

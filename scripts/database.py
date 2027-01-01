@@ -94,6 +94,11 @@ CREATE TABLE incidents (
     witness_present      TEXT,
     FOREIGN KEY (claim_id) REFERENCES claims (claim_id)
 );
+CREATE VIEW IF NOT EXISTS make_claims AS
+SELECT c.claim_id, c.fraud_found, m.make_name
+FROM claims   c
+JOIN vehicles v ON c.claim_id = v.claim_id
+JOIN makes    m ON v.make_id  = m.make_id;
 """
 def ensure_dataset(csv_path=CSV_PATH):
     """Download the dataset CSV from the GitHub release if it's missing."""

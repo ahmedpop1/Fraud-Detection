@@ -1,5 +1,7 @@
 """Analysis functions: query the database and compute results for the dashboard."""
 
+import streamlit as st
+
 import pandas as pd
 
 from scripts.database import run_query
@@ -56,6 +58,7 @@ _CATEGORY_TABLE = {
     "past_number_of_claims": "claims",
     "age_of_policyholder": "customers",
 }
+@st.cache_data
 def fraud_rate_by(column, filters=None):
     """Return claim count, fraud count and fraud rate (%) for each value of `column`."""
     table = _CATEGORY_TABLE[column]
@@ -72,23 +75,23 @@ def fraud_rate_by(column, filters=None):
         ORDER BY fraud_rate DESC
     """
     return run_query(sql, params=fparams)
+@st.cache_data
 def fraud_rate_by_make(min_claims=100, filters=None):
     """Fraud rate (%) per car make, keeping only makes with enough claims."""
     join_sql, where_sql, fparams = build_filters(filters)
     sql = f"""
-        SELECT m.make_name                                    AS category,
+        SELECT c.make_name                                    AS category,
                COUNT(*)                                       AS claims,
                SUM(c.fraud_found)                             AS frauds,
                ROUND(100.0 * SUM(c.fraud_found) / COUNT(*), 2) AS fraud_rate
-        FROM claims c
-        JOIN vehicles v ON c.claim_id = v.claim_id
-        JOIN makes m    ON v.make_id = m.make_id{join_sql}
+        FROM make_claims c{join_sql}
         {where_sql}
-        GROUP BY m.make_name
+        GROUP BY c.make_name
         HAVING COUNT(*) >= ?
         ORDER BY fraud_rate DESC
     """
     return run_query(sql, params=fparams + [min_claims])
+@st.cache_data
 def fraud_rate_pivot(row_col, col_col, filters=None):
     """Fraud rate (%) for each combination of two category columns (for a heatmap)."""
     row_table = _CATEGORY_TABLE[row_col]
@@ -106,6 +109,7 @@ def fraud_rate_pivot(row_col, col_col, filters=None):
     """
     data = run_query(sql, params=fparams)
     return data.pivot(index="row_cat", columns="col_cat", values="fraud_rate")
+@st.cache_data
 def counts_by(column, filters=None):
     """Genuine and fraud claim counts for each value of `column`."""
     table = _CATEGORY_TABLE[column]
@@ -121,6 +125,7 @@ def counts_by(column, filters=None):
         ORDER BY (genuine + fraud) DESC
     """
     return run_query(sql, params=fparams)
+@st.cache_data
 def age_by_fraud(filters=None):
     """Policyholder ages with their fraud flag, for a histogram."""
     join_sql, where_sql, fparams = build_filters(filters)
@@ -131,6 +136,7 @@ def age_by_fraud(filters=None):
         {where_sql}
     """
     return run_query(sql, params=fparams)
+@st.cache_data
 def fraud_vs_genuine(filters=None):
     """Overall counts of genuine vs fraud claims."""
     join_sql, where_sql, fparams = build_filters(filters)
@@ -140,6 +146,7 @@ def fraud_vs_genuine(filters=None):
         FROM claims c{join_sql}
         {where_sql}
     """, params=fparams)
+@st.cache_data
 def fraud_rate_by_month(filters=None):
     """Fraud rate (%) per accident month, in calendar order."""
     join_sql, where_sql, fparams = build_filters(filters)
