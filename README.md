@@ -73,7 +73,7 @@ carries roughly 3× the baseline fraud rate.
 
 ## Deployed app
 
-<!-- TODO: add the Streamlit Community Cloud public link before submission -->
+https://fraud-detection-kdkhguj6wq4kyajct3bbtz.streamlit.app/
 
 ## Files
 
